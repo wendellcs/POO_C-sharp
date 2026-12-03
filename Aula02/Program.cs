@@ -6,8 +6,6 @@ public class Program
 {
     public static async Task Main()
     {
-        
-
         while (true)
         {
             Console.WriteLine("--------- MENU ---------");
@@ -20,7 +18,7 @@ public class Program
 
             if (option == 1)
             {
-                // Treinado: Input e Output
+                // Treinando: Input e Output
                 Console.WriteLine("--------- CADASTRO DE USUÁRIO ---------");
 
                 Console.WriteLine("Digite seu nome: ");
@@ -43,10 +41,37 @@ public class Program
                 Console.Clear();
             }
             else if (option == 2) {
-                // Treinado: Operadores aritméticos
+                // Treinando: Operadores aritméticos
                 Console.WriteLine("--------- CALCULADORA ---------");
 
-            } 
+                Console.WriteLine("-> Você verá os resultados das seguintes operações: +, -, *, / e % <-");
+                
+                Console.WriteLine("-> Primeiro valor <-");
+                int firstNumber = Convert.ToInt32(Console.ReadLine());
+
+                Console.WriteLine("-> Primeiro valor <-");
+                int secondNumber = Convert.ToInt32(Console.ReadLine());
+
+                Console.WriteLine(firstNumber + secondNumber);
+                Console.WriteLine(firstNumber - secondNumber);
+                Console.WriteLine(firstNumber * secondNumber);
+
+                if ( secondNumber != 0)
+                {
+                    Console.WriteLine(firstNumber / secondNumber);   
+                    Console.WriteLine(firstNumber % secondNumber);
+                } else
+                {
+                    Console.WriteLine("-> Não posso dividir por 0 <-");
+                }
+
+                Console.WriteLine("-> Limpando console... <-");
+
+                // Adiciona um delay de 4 segundos.
+                await Task.Delay(4000);
+                // Limpa o console
+                Console.Clear();
+            }
             else if (option == 9)
             {
                 Console.WriteLine("-> Saindo... <-");
