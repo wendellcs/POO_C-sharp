@@ -21,6 +21,6 @@ public class Program
 
         // Ler arquivos
 
-        string fileContent = File.ReadAllText("caminho do arquivo");
+        //string fileContent = File.ReadAllText("caminho do arquivo");
     }
 }
