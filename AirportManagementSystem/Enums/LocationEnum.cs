@@ -1,0 +1,35 @@
+﻿namespace AirportManagementSystem.Enums;
+
+public enum LocationEnum
+{
+    RioDeJaneiro,
+    SaoPaulo,
+    Brasilia,
+    BeloHorizonte,
+    Salvador,
+    Recife,
+    Fortaleza,
+    Curitiba,
+    PortoAlegre,
+    Manaus,
+    Belem,
+    Florianopolis,
+    Natal,
+    Maceio,
+    Vitoria,
+    Goiania,
+    CampoGrande,
+    Cuiaba,
+    JoaoPessoa,
+    Aracaju,
+    Teresina,
+    SaoLuis,
+    PortoVelho,
+    RioBranco,
+    Macapa,
+    BoaVista,
+    Palmas,
+    FozDoIguacu,
+    Campinas,
+    Santos
+}
