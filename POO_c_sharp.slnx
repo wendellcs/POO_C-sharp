@@ -3,5 +3,6 @@
   <Project Path="Aula02/Aula02.csproj" Id="f09c6877-3d7f-4748-bc74-55c5592b0d13" />
   <Project Path="Aula03/Aula03.csproj" Id="78bb8bbe-b17d-4796-a191-75bedfe6067b" />
   <Project Path="Aula04/Aula04.csproj" Id="3099ac36-dfd0-44d1-b9fe-eda16ca42663" />
+  <Project Path="Aula05/Aula05.csproj" Id="bfcaca4f-069b-4a7c-bebe-77d04499468e" />
   <Project Path="Cart/Cart.csproj" Id="ebd213e6-9566-412e-a3c6-e63ff7513da6" />
 </Solution>
