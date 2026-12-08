@@ -10,7 +10,7 @@ public class Program
     {
         bool isRunning = true;
 
-        while (true)
+        while (isRunning)
         {
             Console.WriteLine("=============================== Bem-vindo(a) ao gerenciamento do Aeroporto! ===============================");
             Console.WriteLine("-----> Selecione uma das duas opções abaixo <-----");
