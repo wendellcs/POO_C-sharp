@@ -1,35 +1,20 @@
 ﻿using AirportManagementSystem.Enums;
-using System.Reflection.Metadata;
 
 namespace AirportManagementSystem.Models;
 
 internal class Airport
 {
+    public List<string> Locations { get; private set; } = new List<string>();
     public List<Flight> Flights { get; private set; } = new List<Flight>(); 
     private static readonly Random random = new Random();
 
-    public Airport()
+    public void GenerateFlight(string airline, string flightNumber, string location, DateTime departureTime, DateTime arrivalTime)
     {
-       
-
-    }
-
-    private static void GenerateFlight()
-    {
-        (DateTime departureTime, DateTime arrivalTime) = GenerateFlightTime();
-        (string airline, string flightNumber) = GenerateFlightInfo();
-
-        LocationEnum[] locations = Enum.GetValues<LocationEnum>();
-        LocationEnum location = locations[random.Next(0, locations.Length)];
-
         Flight Flight = new Flight(flightNumber, airline , location, departureTime, arrivalTime);
     }
 
-    private static (string airline, string flightNumber) GenerateFlightInfo()
+    public string GenerateFlightNumber(string airline)
     {
-        AirlineEnum[] airlines = Enum.GetValues<AirlineEnum>();
-        AirlineEnum airline = airlines[random.Next(0, airlines.Length)];
-
         string prefix = airline.ToString().Substring(0, 3).ToUpper();
         string flightNumber = $"{prefix}-";
 
@@ -38,10 +23,10 @@ internal class Airport
             flightNumber += random.Next(0, 10).ToString();
         }
 
-        return (airline.ToString(), flightNumber);
+        return flightNumber;
     }
 
-    public static (DateTime departureTime, DateTime arrivalTime) GenerateFlightTime()
+    public (DateTime departureTime, DateTime arrivalTime) GenerateFlightTime()
     {
         DateTime startDate = DateTime.Now;
 

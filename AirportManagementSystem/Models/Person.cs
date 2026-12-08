@@ -1,12 +1,12 @@
 ﻿namespace AirportManagementSystem.Models;
 
-internal class Passenger
+internal class Person
 {
     public Guid Id { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public Ticket? OwnedTickect { get; private set; }
 
-    public Passenger(string name)
+    public Person(string name)
     {
         // strin.IsNullOrWhiteSpace() -> Verifica se a string é null, está vazia "" e se tem apenas espaços "   ".
         if (string.IsNullOrWhiteSpace(name))

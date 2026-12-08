@@ -7,11 +7,11 @@ internal class Flight
     public Guid Id { get; private set; }
     public string FlightNumber { get; private set; } = string.Empty;
     public string Airline { get; private set; }
-    LocationEnum Location { get; } 
+    string Location { get; } 
     public DateTime DepartureTime { get; private set; }
     public DateTime ArrivalTime { get; private set; }
 
-    public Flight(string flightNumber, string airline, LocationEnum location, DateTime departureTime, DateTime arrivalTime)
+    public Flight(string flightNumber, string airline, string location, DateTime departureTime, DateTime arrivalTime)
     {
         Id = Guid.NewGuid();
         Airline = airline;

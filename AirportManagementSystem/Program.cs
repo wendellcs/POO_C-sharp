@@ -1,60 +1,49 @@
-﻿using AirportManagementSystem.Enums;
-using AirportManagementSystem.Models;
+﻿namespace AirportManagementSystem;
 
-namespace AirportManagementSystem;
-
+// Fazer 2 tipos de interface: Do usuário e a do Admin do aeroporto.
+// 2 tipos de acesso: usuários entram apenas com o nome, admins precisam de uma senha ( ter admins fixos em uma lista ).
+// Usar Thread.Sleep(2500); no lugar de Task.Delay()
 public class Program
 {
+
     public static void Main()
     {
-        bool rodando = true;
-        Airport Airport = new Airport();
+        bool isRunning = true;
 
-        Airport.GenerateFlightTime();
+        while (true)
+        {
+            Console.WriteLine("=============================== Bem-vindo(a) ao gerenciamento do Aeroporto! ===============================");
+            Console.WriteLine("-----> Selecione uma das duas opções abaixo <-----");
+            Console.WriteLine("--> 1 - Sou cliente.");
+            Console.WriteLine("--> 2 - Sou um admin.");
+            Console.WriteLine("--> 0 - Sair.");
 
-        //while (rodando)
-        //{
-        //    Console.WriteLine("=============================== Aeroporto ===============================");
-        //    Console.WriteLine("-----> Selecione a opção desejada <-----");
-        //    Console.WriteLine("-----> 1 - Ver lista de voos.");
-        //    Console.WriteLine("-----> 2 - Comprar passagem.");
+            int option = Convert.ToInt32(Console.ReadLine());
 
+            switch (option)
+            {
+                case 1:
+                    // Registrar e chamar a interface
+                    break;
 
-        //    int option = Convert.ToInt32(Console.ReadLine());
+                case 2:
+                    // Verificar e chamar a interface
+                    break;
+                case 0:
+                    Console.WriteLine("-----> Saindo... <------");
 
-        //    switch (option)
-        //    {
-        //        case 1:
-        //            break;
-        //        case 2:
-        //            Console.Clear();
-        //            Console.WriteLine("=============================== Garanta sua passagem ===============================");
-        //            Console.WriteLine("-----> Preencha as informações abaixo. <-----");
-        //            Console.WriteLine("-----> Digite seu nome: ");
-        //            string? name = Console.ReadLine();
+                    Thread.Sleep(2500);
+                    Console.Clear();
+                    break;
+                default:
+                    Console.WriteLine("-----> Essa opção não existe! <------");
 
-        //            if (name.IsWhiteSpace())
-        //            {
-        //                Console.WriteLine("Insira seu nome para continuar.");
-        //                throw new ArgumentException("Insira seu nome para continuar.");
-        //            }
-        //            Console.WriteLine("-----> Selecione uma das opções de destinos. <-----");
-
-        //            Console.WriteLine("-----> 1 - São Paulo.");
-        //            Console.WriteLine("-----> 2 - Rio de Janeiro.");
-        //            Console.WriteLine("-----> 3 - Brasilia.");
-        //            Console.WriteLine("-----> 4 - Minas Gerais.");
-        //            Console.WriteLine("-----> 5 - Amazonas.");
-
-        //            int placeNumber = Convert.ToInt32(Console.ReadLine());
+                    Thread.Sleep(2500);
+                    Console.Clear();
+                    continue;
+            }
 
 
-
-
-        //            break;
-        //        default:
-        //            break;
-        //    }
-        //}
+        }
     }
 }
