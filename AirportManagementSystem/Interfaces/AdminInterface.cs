@@ -111,7 +111,7 @@ internal class AdminInterface
         Console.WriteLine("-----> Token de acesso: ");
         string? token = Console.ReadLine();
 
-        if (!username.IsWhiteSpace() || !token.IsWhiteSpace())
+        if (!string.IsNullOrWhiteSpace(username) && !string.IsNullOrWhiteSpace(token))
         {
             Console.WriteLine($"-----> Olá, {username}! <------");
             Console.WriteLine("-----> Aguarde enquanto validamos suas informações <-----");

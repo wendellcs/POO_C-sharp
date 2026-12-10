@@ -3,12 +3,8 @@ using AirportManagementSystem.Models;
 
 namespace AirportManagementSystem;
 
-// Fazer 2 tipos de interface: Do usuário e a do Admin do aeroporto.
-// 2 tipos de acesso: usuários entram apenas com o nome, admins precisam de uma senha ( ter admins fixos em uma lista ).
-// Usar Thread.Sleep(2500); no lugar de Task.Delay()
 public class Program
 {
-
     public static void Main()
     {
         bool isRunning = true;
@@ -32,14 +28,18 @@ public class Program
                     Console.WriteLine("-----> Insira seu nome para continuar: ");
                     string? name = Console.ReadLine();
 
-                    if (!name.IsWhiteSpace())
+                    if (!string.IsNullOrWhiteSpace(name))
                     {
-                        Console.WriteLine($"-----> Olá, {name}! <------");
-                        Console.WriteLine($"-----> Carregando interface... <------");
+                        CustomerInterface customerInterface = new CustomerInterface(airport);
+
+                        customerInterface.CreatePerson(name);
                         Thread.Sleep(2000);
+                        Console.Clear();
                     } else
                     {
                         Console.WriteLine("-----> Informação inválida <----- ");
+                        Thread.Sleep(2500);
+                        Console.Clear();
                     }
                     break;
 
@@ -80,8 +80,6 @@ public class Program
                     Console.Clear();
                     continue;
             }
-
-
         }
     }
 }

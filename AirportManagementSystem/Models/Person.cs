@@ -31,7 +31,7 @@ internal class Person
 
     public bool SetAsAdmin(string username, string token, Guid airportAdminToken)
     {
-        if (username.IsWhiteSpace() || token.IsWhiteSpace() || airportAdminToken.ToString().IsWhiteSpace())
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(airportAdminToken.ToString()))
         {
             Console.WriteLine("Username ou token não informado.");
             throw new ArgumentException("Username ou token não informado.");
