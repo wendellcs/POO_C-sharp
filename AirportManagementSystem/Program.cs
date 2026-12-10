@@ -1,4 +1,7 @@
-﻿namespace AirportManagementSystem;
+﻿using AirportManagementSystem.Interfaces;
+using AirportManagementSystem.Models;
+
+namespace AirportManagementSystem;
 
 // Fazer 2 tipos de interface: Do usuário e a do Admin do aeroporto.
 // 2 tipos de acesso: usuários entram apenas com o nome, admins precisam de uma senha ( ter admins fixos em uma lista ).
@@ -9,6 +12,8 @@ public class Program
     public static void Main()
     {
         bool isRunning = true;
+
+        Airport airport = new Airport();
 
         while (isRunning)
         {
@@ -23,11 +28,44 @@ public class Program
             switch (option)
             {
                 case 1:
-                    // Registrar e chamar a interface
+                    Console.WriteLine("-----> Seja bem-vindo! <------");
+                    Console.WriteLine("-----> Insira seu nome para continuar: ");
+                    string? name = Console.ReadLine();
+
+                    if (!name.IsWhiteSpace())
+                    {
+                        Console.WriteLine($"-----> Olá, {name}! <------");
+                        Console.WriteLine($"-----> Carregando interface... <------");
+                        Thread.Sleep(2000);
+                    } else
+                    {
+                        Console.WriteLine("-----> Informação inválida <----- ");
+                    }
                     break;
 
                 case 2:
-                    // Verificar e chamar a interface
+                    Console.WriteLine("-----> Olá, Admin. <----- ");
+                    Console.WriteLine("-----> Carregando interface... <----- ");
+
+                    Thread.Sleep(2000);
+                    Console.Clear();
+                    AdminInterface adminInterface = new AdminInterface(airport);
+
+                    bool validatedAdmin = adminInterface.VerifyAdmin();
+
+                    if (validatedAdmin)
+                    {
+                        Console.WriteLine("-----> Seja bem-vindo! <-----");
+                        Thread.Sleep(2500);
+                        Console.Clear();
+
+                        adminInterface.ShowMenu();
+                    } else
+                    {
+                        Console.WriteLine("-----> Dados incorretos! <-----");
+                        Thread.Sleep(2500);
+                        Console.Clear();
+                    }
                     break;
                 case 0:
                     Console.WriteLine("-----> Saindo... <------");

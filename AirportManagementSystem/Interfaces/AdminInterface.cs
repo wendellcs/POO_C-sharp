@@ -9,10 +9,18 @@ internal class AdminInterface
     public AdminInterface(Airport airport)
     {
         this.airport = airport;
+    }
 
-        int option = ShowMenu();
+    public void ShowMenu()
+    {
+        Console.WriteLine("====== ADMINISTRATOR ======");
+        Console.WriteLine("1 - Criar voo");
+        Console.WriteLine("2 - Listar voos");
+        Console.WriteLine("3 - Cancelar voo");
+        Console.WriteLine("0 - Sair");
 
-        Console.Clear();
+        int option = Convert.ToInt32(Console.ReadLine());
+
         switch (option)
         {
             case 1:
@@ -27,18 +35,6 @@ internal class AdminInterface
                 Console.WriteLine("-----> Encerrando aplicação <-----");
                 break;
         }
-    }
-
-    private int ShowMenu()
-    {
-        Console.WriteLine("====== ADMINISTRATOR ======");
-        Console.WriteLine("1 - Criar voo");
-        Console.WriteLine("2 - Listar voos");
-        Console.WriteLine("3 - Cancelar voo");
-        Console.WriteLine("0 - Sair");
-
-        int option = Convert.ToInt32(Console.ReadLine());
-        return option;
     }
 
     private void CreateFlightInterface()
@@ -58,9 +54,9 @@ internal class AdminInterface
         Console.WriteLine("-----> Ótimo! Estamos vendo um possível horário para o voo. <-----");
         (DateTime departureTime, DateTime arrivalTime) = airport.GenerateFlightTime();
 
-        Console.WriteLine($"-> Horário de partida: {departureTime} - Horário de chegada: {arrivalTime}");
+        Console.WriteLine($"-> Data e horário de partida: {departureTime} - Data e horário de chegada: {arrivalTime}");
 
-        Console.WriteLine("-----> Deseja criar o voo? <-----");
+        Console.WriteLine("-----> Confirmar criação do voo? <-----");
         Console.WriteLine("-----> 1 - Sim");
         Console.WriteLine("-----> 2 - Não");
 
@@ -78,14 +74,15 @@ internal class AdminInterface
             airport.GenerateFlight(airline, flightNumber,location ,departureTime, arrivalTime);
 
             Console.WriteLine("-----> Voo criado com sucesso! <-----");
+            Console.WriteLine($"-----> Número do voo: {flightNumber}");
             Console.WriteLine("-----> Voltando ao menu... <-----");
-            // TODO: Criar um menu inicial geral.
-            Task.Delay(2500);
+
+            Thread.Sleep(4000);
             Console.Clear();
         } else if (optionConfirmation == 2)
         {
             Console.WriteLine("-----> Cancelando criação de voo... <-----");
-            Task.Delay(2500);
+            Thread.Sleep(2500);
             Console.Clear();
         } else
         {
@@ -107,6 +104,33 @@ internal class AdminInterface
         // Chama a listAll e baseado na opção, busco pelo nome na lista de voos e apago o certo.
     }
 
+    public bool VerifyAdmin()
+    {
+        Console.WriteLine("-----> Nome de usuário: ");
+        string? username = Console.ReadLine();
+        Console.WriteLine("-----> Token de acesso: ");
+        string? token = Console.ReadLine();
+
+        if (!username.IsWhiteSpace() || !token.IsWhiteSpace())
+        {
+            Console.WriteLine($"-----> Olá, {username}! <------");
+            Console.WriteLine("-----> Aguarde enquanto validamos suas informações <-----");
+
+            bool ValidatedAdmin = airport.ValidateLocalAdmin(username, token);
+
+            if (ValidatedAdmin)
+            {
+                return true;
+            }
+
+            return false;
+        }
+        else
+        {
+            throw new ArgumentException("-----> Insira todos os dados <-----");
+        }
+    }
+
     private void ListLocations()
     {
         List<string> locations = airport.Locations;
@@ -125,4 +149,5 @@ internal class AdminInterface
             Console.WriteLine($"{i + 1} - {airlines[i]}");
         }
     }
+
 }

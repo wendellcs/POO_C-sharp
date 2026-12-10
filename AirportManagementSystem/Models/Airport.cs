@@ -1,12 +1,25 @@
-﻿using AirportManagementSystem.Enums;
-
-namespace AirportManagementSystem.Models;
+﻿namespace AirportManagementSystem.Models;
 
 internal class Airport
 {
-    public List<string> Locations { get; private set; } = new List<string>();
+    public Guid AirportId { get; private set; }
+    public List<Person> AdminList = new List<Person>();
+    public List<string> Locations { get; private set; } = new List<string>() { "Minas Gerais", "Amazonas", "Bahia", "Paraná", "Goiás", "Ceará", "Pará", "Santa Catarina", "Rio de Janeiro", "São Paulo"};
     public List<Flight> Flights { get; private set; } = new List<Flight>(); 
     private static readonly Random random = new Random();
+
+    public Airport()
+    {
+        AirportId = Guid.NewGuid();
+
+        Person fixedAdmin = new Person("Peter");
+        bool wasAdminCreated = fixedAdmin.SetAsAdmin("peter-dc", "exemplo", AirportId);
+
+        if (wasAdminCreated)
+        {
+            AdminList.Add(fixedAdmin);
+        }
+    }
 
     public void GenerateFlight(string airline, string flightNumber, string location, DateTime departureTime, DateTime arrivalTime)
     {
@@ -34,5 +47,23 @@ internal class Airport
         DateTime arrivalTime = departureTime.AddHours(random.Next(2, 7));
 
         return (departureTime, arrivalTime);
+    }
+    public bool ValidateLocalAdmin(string username, string token)
+    {
+        if (username.IsWhiteSpace() || token.IsWhiteSpace())
+        {
+            throw new ArgumentException("Informações inválidas");
+        }
+
+        foreach (Person admin in AdminList)
+        {
+            // Em casos de vários aeroportos diferentes, também validaria se ele é admin aqui.
+            if (admin.Username == username && admin.AdminToken == token && admin.AirportAdminToken == AirportId)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -5,6 +5,10 @@ internal class Person
     public Guid Id { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public Ticket? OwnedTickect { get; private set; }
+    public bool IsAdmin { get; private set; } = false;
+    public string Username { get; private set; } = string.Empty;
+    public string AdminToken { get; private set; } = string.Empty;
+    public Guid AirportAdminToken { get; private set; }
 
     public Person(string name)
     {
@@ -23,5 +27,21 @@ internal class Person
     public void UpdateTicketStatus(Ticket ticket)
     {
         OwnedTickect = ticket;
+    }
+
+    public bool SetAsAdmin(string username, string token, Guid airportAdminToken)
+    {
+        if (username.IsWhiteSpace() || token.IsWhiteSpace() || airportAdminToken.ToString().IsWhiteSpace())
+        {
+            Console.WriteLine("Username ou token não informado.");
+            throw new ArgumentException("Username ou token não informado.");
+        }
+
+        Username = username;
+        AdminToken = token;
+        AirportAdminToken = airportAdminToken;
+        IsAdmin = true;
+
+        return true;
     }
 }
