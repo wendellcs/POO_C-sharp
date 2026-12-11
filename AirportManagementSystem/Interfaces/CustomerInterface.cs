@@ -11,6 +11,36 @@ internal class CustomerInterface
         this.airport = airport;
     }
 
+    public void ShowMenu()
+    {
+        Console.WriteLine($"====== Seja bem-vindo, {CurrentUser.Name} ======");
+        Console.WriteLine("1 - Ver voos");
+        Console.WriteLine("2 - Comprar passagem");
+
+        Console.WriteLine("0 - Sair");
+        int option = Convert.ToInt32(Console.ReadLine());
+
+        switch (option) 
+        {
+            case 1:
+                Console.Clear();
+                Console.WriteLine($"====== Voos disponíveis ======");
+                ListFlights();
+                Console.WriteLine("-----> Aperte qualquer tecla para continuar.");
+
+                Console.ReadLine();
+                ShowMenu();
+                break;
+            case 2:
+                break;
+            case 0:
+                break;
+            default:
+                Console.WriteLine("-----> Selecione uma opção válida.");
+                throw new ArgumentException("Entrada inválida.");
+        }
+    }
+
     public bool CreatePerson(string name)
     {
         if (name.IsWhiteSpace())
@@ -22,6 +52,21 @@ internal class CustomerInterface
         CurrentUser = newPerson;
 
         return true;
+    }
+
+    public void ListFlights()
+    {
+        List<Flight> flights = airport.Flights;
+        if (flights.Count() > 0)
+        {
+            for (int i = 0; i < flights.Count(); i++)
+            {
+                Console.WriteLine($"{i} - {flights[i]}");
+            }
+        } else
+        {
+            Console.WriteLine("-----> Nenhum voo disponível.");
+        }
     }
 
 

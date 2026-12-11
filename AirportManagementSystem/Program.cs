@@ -33,6 +33,7 @@ public class Program
                         CustomerInterface customerInterface = new CustomerInterface(airport);
 
                         customerInterface.CreatePerson(name);
+                        customerInterface.ShowMenu();
                         Thread.Sleep(2000);
                         Console.Clear();
                     } else
