@@ -8,6 +8,7 @@ internal class AdminInterface
 
     public AdminInterface(Airport airport)
     {
+        if (airport is null) throw new ArgumentNullException("'airport' não pode ser null.");
         this.airport = airport;
     }
 
@@ -30,6 +31,17 @@ internal class AdminInterface
                 ListAllFlights();
                 break;
             case 3:
+                if (airport.Flights.Count() > 0)
+                {
+                    ListAllFlights();
+                    CancelFlight();
+                } else
+                {
+                    Console.WriteLine("-----> Nenhum voo para cancelar <-----");
+                    Thread.Sleep(2000);
+                    Console.Clear();
+                    ShowMenu();
+                }
                 break;
             case 0:
                 Console.WriteLine("-----> Encerrando aplicação <-----");
@@ -79,11 +91,13 @@ internal class AdminInterface
 
             Thread.Sleep(4000);
             Console.Clear();
+            ShowMenu();
         } else if (optionConfirmation == 2)
         {
             Console.WriteLine("-----> Cancelando criação de voo... <-----");
             Thread.Sleep(2500);
             Console.Clear();
+            ShowMenu();
         } else
         {
             Console.WriteLine("-----> Opção inválida! Reiniciando criação... <-----");
@@ -95,13 +109,33 @@ internal class AdminInterface
 
     private void ListAllFlights()
     {
-        Console.WriteLine("=============================== Todos os voos ===============================");
+        if (airport is null) throw new ArgumentNullException("Informação pendente: airport.");
 
+        if (airport.Flights.Count() > 0)
+        {
+            for (int i = 0; i < airport.Flights.Count(); i++)
+            {
+                Flight flight = airport.Flights[i];
+                Console.WriteLine($"{i} - {flight.Location} - {flight.FlightNumber}");
+            }
+        }
+        else
+        {
+            Console.WriteLine("----> Nenhum voo registrado <----");
+            Thread.Sleep(2000);
+            Console.Clear();
+            ShowMenu();
+        }
     }
     private void CancelFlight()
     {
         Console.WriteLine("=============================== Cancelar voo ===============================");
-        // Chama a listAll e baseado na opção, busco pelo nome na lista de voos e apago o certo.
+        Console.WriteLine("Qual voo gostaria de deletar?");
+        int index = Convert.ToInt32(Console.ReadLine());
+
+        Guid id = airport.Flights[index].Id;
+
+        airport.DeleteFlight(id);
     }
 
     public bool VerifyAdmin()

@@ -4,8 +4,8 @@ internal class Airport
 {
     public Guid AirportId { get; private set; }
     public List<Person> AdminList = new List<Person>();
-    public List<string> Locations { get; private set; } = new List<string>() { "Minas Gerais", "Amazonas", "Bahia", "Paraná", "Goiás", "Ceará", "Pará", "Santa Catarina", "Rio de Janeiro", "São Paulo"};
-    public List<Flight> Flights { get; private set; } = new List<Flight>(); 
+    public List<string> Locations { get; private set; } = new List<string>() { "Minas Gerais", "Amazonas", "Bahia", "Paraná", "Goiás", "Ceará", "Pará", "Santa Catarina", "Rio de Janeiro", "São Paulo" };
+    public List<Flight> Flights { get; private set; } = new List<Flight>();
     private static readonly Random random = new Random();
 
     public Airport()
@@ -23,7 +23,8 @@ internal class Airport
 
     public void GenerateFlight(string airline, string flightNumber, string location, DateTime departureTime, DateTime arrivalTime)
     {
-        Flight Flight = new Flight(flightNumber, airline , location, departureTime, arrivalTime);
+        Flight Flight = new Flight(flightNumber, airline, location, departureTime, arrivalTime);
+        Flights.Add(Flight);
     }
 
     public string GenerateFlightNumber(string airline)
@@ -65,5 +66,11 @@ internal class Airport
         }
 
         return false;
+    }
+
+    public void DeleteFlight(Guid id)
+    {
+        List<Flight> flights = Flights.FindAll(flight => flight.Id != id);
+        Flights = flights;
     }
 }
